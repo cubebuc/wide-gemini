@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wide Gemini</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon48.png" alt="" width="36" height="36" />
+          <div class="brand-copy">
+            <h1>Wide Gemini</h1>
+            <p>More room for your conversations</p>
+          </div>
+        </div>
+        <label class="switch" title="Enable Wide Gemini">
+          <input id="enabled" type="checkbox" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="sr-only">Enable Wide Gemini</span>
+        </label>
+      </header>
+
+      <section class="card" id="controls" aria-label="Layout settings">
+        <div class="row-head">
+          <label for="width">Content width</label>
+          <output id="width-value" for="width">85%</output>
+        </div>
+
+        <input
+          id="width"
+          type="range"
+          min="40"
+          max="100"
+          step="1"
+          value="85"
+          aria-label="Content width"
+        />
+        <div class="scale" aria-hidden="true">
+          <span>40%</span>
+          <span>70%</span>
+          <span>100%</span>
+        </div>
+
+        <div class="row-head alignment-head">
+          <span id="alignment-label">Alignment</span>
+        </div>
+
+        <div
+          class="segmented"
+          role="group"
+          aria-labelledby="alignment-label"
+        >
+          <button type="button" data-align="left" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8" />
+            </svg>
+            <span>Left</span>
+          </button>
+          <button type="button" data-align="center" aria-pressed="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8" />
+            </svg>
+            <span>Center</span>
+          </button>
+          <button type="button" data-align="right" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8" />
+            </svg>
+            <span>Right</span>
+          </button>
+        </div>
+
+        <label class="check">
+          <input id="resize-input" type="checkbox" checked />
+          <span>Resize the input box to match</span>
+        </label>
+      </section>
+
+      <footer>
+        <button id="reset" type="button" class="link">Reset to defaults</button>
+        <span class="hint" id="hint" role="status">Changes save automatically</span>
+      </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
