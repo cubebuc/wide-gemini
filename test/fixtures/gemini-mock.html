@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemini mock - Wide Gemini test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: #1b1c1d;
+        color: #e8eaed;
+        font-family: system-ui, sans-serif;
+      }
+
+      chat-app,
+      .main-content,
+      .chat-container,
+      chat-window,
+      chat-window-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+      }
+
+      .app {
+        display: flex;
+        height: 100%;
+      }
+
+      .sidenav {
+        width: 288px;
+        flex: 0 0 288px;
+        background: #111;
+      }
+
+      .main-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      chat-window-content {
+        flex: 1;
+        /* Mirrors Gemini's current content-width variables. */
+        --bard-chat-window-content-width-default: 708px;
+        --bard-chat-window-max-width-default: 724px;
+      }
+
+      #chat-history {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        width: 100%;
+      }
+
+      /* Based on Gemini's current .chat-history rules. */
+      infinite-scroller.chat-history {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 16px;
+      }
+
+      /* Based on Gemini's current .conversation-container rules.
+         enable-extended-and-xl-grid removes the outer cap, while the
+         individual message elements keep a 708px cap. */
+      .conversation-container {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .conversation-container user-query,
+      .conversation-container model-response {
+        width: 100%;
+        max-width: 708px;
+        display: block;
+      }
+
+      .query-content {
+        margin-left: 52px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .query-text {
+        max-width: 70%;
+        background: #2f3033;
+        padding: 12px 16px;
+        border-radius: 18px;
+      }
+
+      .response-container,
+      .response-container-content,
+      .model-response-text,
+      .markdown {
+        max-width: 708px;
+        width: 100%;
+      }
+
+      .model-response-text {
+        padding: 8px 0 24px;
+      }
+
+      /* Mirrors Gemini's ".enable-extended-and-xl-grid :where(:scope) > *"
+         rule, which caps each paragraph/list block at 708px. */
+      .markdown > * {
+        max-width: 708px;
+        margin-inline: auto;
+      }
+
+      /* Mirrors Gemini's compact table rules: padded scroll area plus
+         wide minimum cell widths. */
+      .horizontal-scroll-wrapper,
+      .table-block,
+      .table-block-component,
+      .table-content {
+        max-width: 100%;
+      }
+
+      .table-content {
+        overflow-x: auto;
+        padding-inline: 90px;
+      }
+
+      .table-content table {
+        width: max-content;
+        min-width: 100%;
+        max-width: none;
+        border-collapse: collapse;
+        margin-inline: auto;
+      }
+
+      .table-content td,
+      .table-content th {
+        min-width: 173px;
+        max-width: 320px;
+        padding: 8px 12px;
+        border: 1px solid #4a4d51;
+        text-align: left;
+      }
+
+      .input-container {
+        padding: 12px 16px 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .input-area-container {
+        max-width: var(--bard-chat-window-max-width-default, 760px);
+        width: 100%;
+        align-self: center;
+        margin: 0 auto;
+      }
+
+      .input-area-fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .text-input-field {
+        border: 1px solid #4a4d51;
+        border-radius: 28px;
+        padding: 16px 20px;
+        background: #2f3033;
+      }
+
+      textarea {
+        width: 100%;
+        height: 28px;
+        resize: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: inherit;
+      }
+
+      p {
+        margin: 0 0 12px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body class="dark-theme theme-host">
+    <div class="app">
+      <aside class="sidenav"></aside>
+      <main class="main-content">
+        <chat-window>
+          <div class="chat-container">
+            <chat-window-content
+              class="enable-luminous-content-width-update enable-extended-and-xl-grid"
+            >
+              <div id="chat-history" class="chat-history-scroll-container lm">
+                <infinite-scroller
+                  data-test-id="chat-history-container"
+                  class="chat-history lm"
+                >
+                  <div class="conversation-container" id="turn-1">
+                    <user-query>
+                      <span class="user-query-container">
+                        <user-query-content
+                          class="user-query-container enable-luminous-prompt-bubble"
+                        >
+                          <div class="query-content">
+                            <div class="query-text">
+                              How wide can this conversation get?
+                            </div>
+                          </div>
+                        </user-query-content>
+                      </span>
+                    </user-query>
+                    <model-response>
+                      <response-container class="response-container">
+                        <model-response-content>
+                          <div class="response-container-content">
+                            <div class="response-container-header">
+                              <span class="bot-name">Gemini</span>
+                            </div>
+                            <div class="model-response-text">
+                              <div class="markdown">
+                                <p>
+                                  This paragraph is intentionally long so the
+                                  layout has something realistic to measure. On
+                                  the default Gemini layout, this text is capped
+                                  at 708 pixels even when the browser window is
+                                  much wider.
+                                </p>
+                                <p>
+                                  With Wide Gemini enabled it should expand to
+                                  the chosen percentage of the chat pane, and
+                                  the whole conversation column should move to
+                                  the selected alignment.
+                                </p>
+                                <div class="horizontal-scroll-wrapper md-has-block-component">
+                                  <div class="table-block-component">
+                                    <div class="table-block new-table-style compact-tables">
+                                      <div class="table-content md-content">
+                                        <table>
+                                          <thead>
+                                            <tr>
+                                              <th>Language</th>
+                                              <th>Paradigm</th>
+                                              <th>Typing</th>
+                                              <th>Execution</th>
+                                              <th>Released</th>
+                                              <th>Creator</th>
+                                              <th>Memory</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr>
+                                              <td>Python</td>
+                                              <td>Multi-paradigm</td>
+                                              <td>Dynamic, strong</td>
+                                              <td>Interpreted</td>
+                                              <td>1991</td>
+                                              <td>Guido van Rossum</td>
+                                              <td>Garbage collected</td>
+                                            </tr>
+                                            <tr>
+                                              <td>JavaScript</td>
+                                              <td>Multi-paradigm</td>
+                                              <td>Dynamic, weak</td>
+                                              <td>JIT compiled</td>
+                                              <td>1995</td>
+                                              <td>Brendan Eich</td>
+                                              <td>Garbage collected</td>
+                                            </tr>
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </model-response-content>
+                      </response-container>
+                    </model-response>
+                  </div>
+                </infinite-scroller>
+              </div>
+              <div class="input-container">
+                <div class="input-area-container">
+                  <input-area-v2>
+                    <div class="input-area">
+                      <fieldset class="input-area-fieldset">
+                        <div class="text-input-field">
+                          <textarea
+                            aria-label="Message Gemini"
+                            placeholder="Ask Gemini"
+                          ></textarea>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </input-area-v2>
+                </div>
+              </div>
+            </chat-window-content>
+          </div>
+        </chat-window>
+      </main>
+    </div>
+  </body>
+</html>
