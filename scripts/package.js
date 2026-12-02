@@ -33,6 +33,7 @@ for (const entry of ["src", "icons"]) {
     recursive: true,
   });
 }
+fs.copyFileSync(path.join(ROOT, "LICENSE"), path.join(outDir, "LICENSE"));
 
 const zipPath = path.join(DIST, `${baseName}.zip`);
 execFileSync("zip", ["-r", "-X", "-q", zipPath, "."], { cwd: outDir });

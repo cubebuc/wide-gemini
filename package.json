@@ -2,6 +2,7 @@
   "name": "wide-gemini",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Chrome/Firefox extension that widens Gemini chats with adjustable width and alignment.",
   "scripts": {
     "test": "node --test test/unit.test.js test/manifest.test.js test/e2e.test.js",
