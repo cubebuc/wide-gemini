@@ -1,0 +1,22 @@
+{
+  "name": "wide-gemini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome/Firefox extension that widens Gemini chats with adjustable width and alignment.",
+  "scripts": {
+    "test": "node --test test/unit.test.js test/manifest.test.js test/e2e.test.js",
+    "test:unit": "node --test test/unit.test.js test/manifest.test.js",
+    "test:e2e": "node --test test/e2e.test.js",
+    "test:real": "node --test test/real-page.test.js",
+    "test:all": "npm test && npm run test:real",
+    "setup:test": "npx playwright install chromium",
+    "build": "node scripts/package.js",
+    "package": "node scripts/package.js",
+    "lint:firefox": "npm run build && web-ext lint --source-dir dist/extension --no-input"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "puppeteer-core": "^24.0.0",
+    "web-ext": "^8.0.0"
+  }
+}

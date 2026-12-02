@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Test output
+test/artifacts/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local environment
+.env
+.env.*
+
+# Saved Gemini pages may contain personal chat data; never commit them.
+*Google Gemini*
+*Google Gemini_files/
